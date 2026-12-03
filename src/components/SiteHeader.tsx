@@ -12,7 +12,7 @@ const hrefFor = (href: string) => (href.startsWith("#") ? `/${href}` : href);
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-base/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-rule/70 bg-base/60 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl backdrop-saturate-150">
       <Container className="flex h-28 items-center justify-between gap-6">
         <Link
           href="/"

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { site, contact } from "@/content/site";
 import "./globals.css";
+import { Ambient } from "@/components/Ambient";
+import { Motion } from "@/components/Motion";
 
 const archivo = localFont({
   src: [
@@ -29,7 +31,9 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "desenvolvedor front-end sênior",
+    "desenvolvedor full-stack",
+    "Java",
+    "Spring Boot",
     "React",
     "Next.js",
     "TypeScript",
@@ -76,7 +80,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Pular para o conteúdo
         </a>
+        <Ambient />
         {children}
+        <Motion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

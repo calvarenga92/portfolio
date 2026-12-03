@@ -30,7 +30,8 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
 
   return (
     <article
-      className={`group flex w-full flex-col overflow-hidden rounded-2xl border border-rule-strong bg-surface transition-colors hover:border-signal/60 ${
+      data-tilt
+      className={`card-fx group flex w-full flex-col overflow-hidden rounded-2xl border border-rule-strong bg-surface/80 backdrop-blur-sm hover:border-signal/60 ${
         featured ? "lg:grid lg:grid-cols-[1.25fr_1fr]" : ""
       }`}
     >

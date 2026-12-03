@@ -45,7 +45,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-t border-rule py-20 sm:py-28 ${className}`}
+      className={`section-rule py-20 sm:py-28 ${className}`}
     >
       <Container>
         <div className="flex items-center gap-3.5">

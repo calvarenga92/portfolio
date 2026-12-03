@@ -16,7 +16,7 @@ export function Hero() {
               {headline.map((line, i) => (
                 <span
                   key={line}
-                  className="rise block"
+                  className={`rise block ${i === headline.length - 1 ? "text-shine" : ""}`}
                   style={{ animationDelay: `${i * 110}ms` }}
                 >
                   {i < headline.length - 1 ? `${line} ` : line}
@@ -47,8 +47,10 @@ export function Hero() {
           {portrait.enabled && (
             <div
               className="rise order-first w-36 shrink-0 sm:w-44 lg:order-none lg:w-[17rem]"
+              data-parallax="0.08"
               style={{ animationDelay: "160ms" }}
             >
+              <div className="portrait-fx">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -58,6 +60,7 @@ export function Hero() {
                 unoptimized
                 className="aspect-square w-full rounded-2xl object-cover"
               />
+              </div>
             </div>
           )}
         </div>
@@ -67,7 +70,7 @@ export function Hero() {
           style={{ animationDelay: "500ms" }}
         >
           {services.map((service) => (
-            <article key={service.title} className="rounded-2xl border border-rule bg-surface p-7 sm:p-8">
+            <article key={service.title} data-tilt className="card-fx rounded-2xl border border-rule bg-surface/70 p-7 backdrop-blur-sm sm:p-8">
               <div className="flex items-center gap-3">
                 <Icon name={service.icon} size={26} className="text-signal" />
                 <h2 className="text-balance text-lg font-semibold leading-snug tracking-[-0.015em] text-signal">

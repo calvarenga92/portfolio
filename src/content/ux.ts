@@ -26,7 +26,7 @@ export const uxHome = {
 export const uxPage = {
   eyebrow: "Portfólio UX",
   title: "Antes de mexer na tela, entendo por que ela falha.",
-  role: "desenvolvedor front-end, origem em UX",
+  role: "desenvolvedor full-stack, origem em UX",
   intro:
     "Quatro produtos reais, auditados e redesenhados. Cada estudo parte da tela que está no ar, aponta o que atrapalha quem usa e propõe a versão nova.",
   stats: [
@@ -72,24 +72,28 @@ export const uxProcess: UxStep[] = [
 
 export const uxCases: UxCase[] = [
   {
-    slug: "busca-fundos",
-    name: "Portal de investimentos",
-    subtitle: "Busca de fundos",
+    slug: "foody",
+    name: "Rango",
     tagline:
-      "Catálogo de fundos de investimento: a lista piscava e mostrava o resultado de um termo que a pessoa já tinha passado.",
-    before: img("xp-antes", "Antes: digitando “renda”, a lista mostra fundos de um termo anterior e linhas somem a cada tecla", 1440, 900),
-    after: img("xp-depois", "Proposta: a lista anterior fica no lugar, esmaecida, e o campo avisa que está buscando", 1440, 900),
+      "Rastreador de pedidos no ar: a lista única virou um quadro por etapa que mostra a operação inteira de relance, com cada card exibindo só as ações que o pedido permite naquele momento.",
+    compareNote:
+      "À esquerda, a primeira versão. À direita, a tela que está no ar hoje — React, TypeScript e API em Java 21 com Spring Boot.",
+    before: img("foody-antes", "Antes: lista única de pedidos com formulário ao lado", 1440, 1000),
+    after: img("rango-quadro", "No ar: quadro de pedidos por etapa, de Recebido a Finalizados, com resumo da cozinha no topo", 1440, 1000),
     extras: [
-      img("xp-mobile", "Proposta mobile: mesma espera visível, com aviso de atualização para leitores de tela", 390, 844, "Espera no celular"),
-      img("xp-vazio", "Proposta de estado vazio: nenhum fundo encontrado, com sugestão de grafia e categorias", 1440, 900, "Busca sem resultado"),
+      img("rango-mobile", "No ar, no celular: etapas em abas com contagem e cards com a próxima ação", 390, 844, "Quadro no celular"),
+      img("rango-escuro", "No ar: o mesmo quadro em tema escuro", 1440, 1000, "Tema escuro"),
+      img("rango-novo-pedido", "No ar: novo pedido em 3 passos, cliente e entrega, itens e revisão", 1440, 1000, "Novo pedido em 3 passos"),
+      img("foody-estados", "Estados de erro e vazio: sem pedidos, sem conexão, sessão expirada", 1440, 781, "Estados de erro e vazio"),
     ],
     findings: [
-      "Uma requisição por tecla, com respostas fora de ordem",
-      "Resultado de termo antigo sobrescrevendo o atual",
-      "Debounce de ~300 ms atrás de feature flag: 5 buscas viraram 1",
+      "Lista única, sem visão por etapa do pedido",
+      "Ações guiadas pelas transições que a API permite",
+      "Novo pedido em 3 passos, com erro apontado por campo",
     ],
-    studyHref: "/estudos-ux/busca-fundos.html",
-    links: projectLinks.xpFundos,
+    studyHref: "/estudos-ux/foody.html",
+    projectSlug: "rango",
+    links: projectLinks.foody,
   },
   {
     slug: "finance-workspace",
@@ -112,25 +116,6 @@ export const uxCases: UxCase[] = [
     links: projectLinks.financeWorkspace,
   },
   {
-    slug: "foody",
-    name: "Rango",
-    tagline: "Rastreador de pedidos: de uma lista única para um quadro que mostra a operação inteira de relance.",
-    before: img("foody-antes", "Tela atual: lista de pedidos com formulário ao lado", 1440, 1000),
-    after: img("foody-depois", "Proposta: quadro por etapa, de Recebido a Finalizados", 1440, 1000),
-    extras: [
-      img("foody-mobile", "Proposta mobile: fila com filtros por status", 390, 844, "Fila no celular"),
-      img("foody-estados", "Proposta de estados: vazio, sem conexão, sessão expirada", 1440, 781, "Estados de erro e vazio"),
-    ],
-    findings: [
-      "Lista única, sem visão por etapa do pedido",
-      "Ações guiadas pelas transições que o sistema permite",
-      "Novo pedido em 3 passos, com erro apontado por campo",
-    ],
-    studyHref: "/estudos-ux/foody.html",
-    projectSlug: "rango",
-    links: projectLinks.foody,
-  },
-  {
     slug: "flutter-comparativo",
     name: "Trilema",
     tagline:
@@ -146,10 +131,30 @@ export const uxCases: UxCase[] = [
     projectSlug: "flutter-comparativo",
     links: projectLinks.flutterComparativo,
   },
+  {
+    slug: "busca-fundos",
+    name: "Portal de investimentos",
+    subtitle: "Busca de fundos",
+    tagline:
+      "Catálogo de fundos de investimento: a lista piscava e mostrava o resultado de um termo que a pessoa já tinha passado.",
+    before: img("xp-antes", "Antes: digitando “renda”, a lista mostra fundos de um termo anterior e linhas somem a cada tecla", 1440, 900),
+    after: img("xp-depois", "Proposta: a lista anterior fica no lugar, esmaecida, e o campo avisa que está buscando", 1440, 900),
+    extras: [
+      img("xp-mobile", "Proposta mobile: mesma espera visível, com aviso de atualização para leitores de tela", 390, 844, "Espera no celular"),
+      img("xp-vazio", "Proposta de estado vazio: nenhum fundo encontrado, com sugestão de grafia e categorias", 1440, 900, "Busca sem resultado"),
+    ],
+    findings: [
+      "Uma requisição por tecla, com respostas fora de ordem",
+      "Resultado de termo antigo sobrescrevendo o atual",
+      "Debounce de ~300 ms atrás de feature flag: 5 buscas viraram 1",
+    ],
+    studyHref: "/estudos-ux/busca-fundos.html",
+    links: projectLinks.xpFundos,
+  },
 ];
 
 // Telas empilhadas na colagem da home (a "depois" de cada estudo).
-export const uxCollageSlugs = ["busca-fundos", "flutter-comparativo", "foody"];
+export const uxCollageSlugs = ["finance-workspace", "flutter-comparativo", "foody"];
 
 export const uxStates: UxImage[] = [
   img("kudo-falha", "Internet caiu depois do pagamento: explica que tentar de novo é seguro", 390, 844, "Internet caiu no pagamento"),
