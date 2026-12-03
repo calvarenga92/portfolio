@@ -3,7 +3,7 @@ import type { Principle, Service } from "./types";
 export const headline = ["Desenho a tela,", "escrevo a API,", "e respondo pelas duas."];
 
 export const intro =
-  "Claudio Alvarenga, desenvolvedor full-stack com 12 anos de mercado e origem em UX. No front, React, Next.js e TypeScript em produto onde a tela não pode falhar: investimentos, e-commerce e pagamento. No back, Java com Spring Boot — modelo o domínio, escrevo a API e publico.";
+  "12 anos de mercado e origem em UX. No front, React, Next.js e TypeScript em produto onde a tela não pode falhar: investimentos, e-commerce e pagamento. No back, Java com Spring Boot — modelo o domínio, escrevo a API e publico.";
 
 export const services: Service[] = [
   {
@@ -59,3 +59,51 @@ export const method: { title: string; principles: Principle[] } = {
     },
   ],
 };
+
+// Topo da home: selo, números e a cena da direita (tela real + chamada real da API do Rango).
+export const heroGreeting = "Olá, eu sou";
+
+export const heroBadge = "Full-stack · Java + React · São Paulo, remoto";
+
+export const heroStats = [
+  { value: "12", label: "anos de mercado" },
+  { value: "6", label: "anos em plataforma de investimentos" },
+  { value: "300+", label: "testes automatizados nos projetos no ar" },
+];
+
+export const heroStage = {
+  screen: {
+    src: "/estudos-ux/img/rango-quadro.jpg",
+    alt: "Quadro de pedidos do Rango, no ar",
+    width: 1440,
+    height: 1000,
+    url: "rango · quadro de pedidos",
+  },
+  request: {
+    title: "PedidoController.java",
+    lines: [
+      { kind: "method", text: "PATCH /api/pedidos/42/status" },
+      { kind: "plain", text: '{ "status": "SAIU_PARA_ENTREGA" }' },
+      { kind: "ok", text: "200 OK · Spring Boot · JWT" },
+    ],
+  },
+  chip: "EM_PREPARO → SAIU_PARA_ENTREGA",
+};
+
+export const heroMarquee = [
+  "Java",
+  "Spring",
+  "NestJS",
+  "PostgreSQL",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Angular",
+  "React Native",
+  "Python",
+  "Flyway",
+  "Docker",
+  "GitHub Actions",
+  "Vercel",
+  "Figma",
+];

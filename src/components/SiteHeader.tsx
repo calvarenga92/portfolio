@@ -26,11 +26,14 @@ export function SiteHeader() {
               width={logo.width}
               height={logo.height}
               priority
-              className="h-[88px] w-auto"
+              className="h-11 w-auto sm:h-14"
             />
           ) : (
-            <Logo size={88} />
+            <Logo size={56} />
           )}
+          <span className="ml-3 whitespace-nowrap text-lg font-semibold tracking-[-0.025em] text-ink sm:ml-3.5 sm:text-xl">
+            {site.name}
+          </span>
         </Link>
 
         <nav aria-label="Seções do site" className="hidden items-center gap-8 md:flex">
