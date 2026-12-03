@@ -73,7 +73,9 @@ export const projectLinks = {
 
   // Atenção: foody-delivery.onrender.com responde, mas NÃO é este projeto (outro título e outro app).
   foody: [
-    prod("https://rango-rastreador.vercel.app"),
+    prod("https://rango-rastreador.vercel.app", "React no ar"),
+    // Mesma API, segunda interface em Angular (frontend-angular/ do mesmo repositório).
+    prod("https://rango-angular.vercel.app", "Angular no ar"),
     code(github("calvarenga92/rango")),
     design(figma("evolucao", "2-3253")),
     flow("26-402"),

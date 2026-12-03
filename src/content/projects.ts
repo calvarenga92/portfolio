@@ -442,15 +442,15 @@ export const projects: Project[] = [
     name: "Rastreador de pedidos de delivery",
     codename: "Rango",
     tagline:
-      "Nasceu como desafio técnico e virou projeto próprio: API em Java com Spring Boot e interface em React acompanhando o pedido de Recebido a Entregue. Quem decide qual transição de status é válida é o servidor — a interface desenha só as ações que ele devolve, então estado impossível não chega a aparecer na tela.",
+      "Nasceu como desafio técnico e virou projeto próprio: uma API em Java com Spring Boot e duas interfaces no ar, uma em React e outra em Angular, consumindo exatamente o mesmo contrato. Quem decide qual transição de status é válida é o servidor, então trocar o front não exigiu mudar uma linha da API. A mesma API roda em Oracle 23ai, com migração versionada e testes de integração no banco de verdade a cada push.",
     year: "2026",
     status: { label: "Entregue", tone: "entregue" },
     role: "Design, front-end e API",
-    stack: ["Java", "Spring", "SQLite", "JWT", "React", "TypeScript", "Vite", "Vercel"],
+    stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
     metrics: [
-      { label: "Testes automatizados, unitários e de integração", value: "27", numeric: true },
-      { label: "Status no ciclo do pedido, validados no servidor", value: "5", numeric: true },
-      { label: "Passos no novo pedido, com erro apontado por campo", value: "3", numeric: true },
+      { label: "Interfaces no ar, React e Angular, sobre a mesma API", value: "2", numeric: true },
+      { label: "Testes na API, 3 deles no Oracle 23ai a cada push", value: "33", numeric: true },
+      { label: "Testes na interface em Angular", value: "15", numeric: true },
     ],
     links: projectLinks.foody,
     summary:
@@ -494,14 +494,32 @@ export const projects: Project[] = [
         ],
       },
       {
+        kind: "prose",
+        title: "Uma API, duas interfaces",
+        body: [
+          "Depois da versão em React, refiz a interface em Angular 19 sobre a mesma API, sem tocar no servidor. Foi o teste do desenho: se a regra estivesse espalhada no front, a segunda interface teria de reimplementá-la. Como as transições e as mensagens vêm do contrato, a segunda interface só precisou desenhar.",
+          "No Angular: componentes standalone e estado com signals; um interceptor funcional que põe o token, traduz o erro pelo código e devolve ao login quando a sessão cai; guards nas rotas, carregadas sob demanda; o novo pedido em formulário reativo com FormArray para os itens; e a atualização do quadro a cada 15 segundos com RxJS, usando exhaustMap para nunca empilhar duas chamadas.",
+        ],
+      },
+      {
+        kind: "prose",
+        title: "Oracle de verdade, não de nome",
+        body: [
+          "A API tem um perfil oracle com o esquema criado por migração versionada no Flyway, em vez de deixar o Hibernate gerar as tabelas. Os testes de integração sobem um Oracle 23ai Free em contêiner com Testcontainers e rodam no GitHub Actions a cada push. A esteira falha se algum desses testes for pulado, então o verde quer dizer que eles rodaram no Oracle.",
+          "A consulta do quadro traz os pedidos com seus itens numa query só, e um teste conta as queries para garantir que o N+1 não volte. A versão pública no ar usa SQLite, pelo plano gratuito; trocar para Oracle é só o perfil.",
+        ],
+      },
+      {
         kind: "ledger",
         title: "Resumo",
         lines: [
-          { label: "API", value: "Java 21 e Spring Boot 3" },
-          { label: "Interface", value: "React, TypeScript e Vite" },
-          { label: "Banco", value: "SQLite com JPA" },
+          { label: "API", value: "Java 21 e Spring Boot 3, em Docker" },
+          { label: "Interfaces", value: "React 19 com Vite · Angular 19 com RxJS" },
+          { label: "Banco", value: "Oracle 23ai com Flyway · SQLite no ar" },
           { label: "Autenticação", value: "JWT, senha com BCrypt" },
-          { label: "Testes", value: "27", numeric: true },
+          { label: "Testes na API", value: "33", numeric: true },
+          { label: "Testes no Angular", value: "15", numeric: true },
+          { label: "Esteira", value: "GitHub Actions, com Oracle em Testcontainers" },
           { label: "Deploy", value: "Vercel e Render" },
         ],
       },

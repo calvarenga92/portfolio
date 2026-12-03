@@ -31,6 +31,11 @@ const brandKeyByLabel: Record<string, string> = {
   GitHub: "siGithub",
   WhatsApp: "siWhatsapp",
   Figma: "siFigma",
+  Angular: "siAngular",
+  RxJS: "siReactivex",
+  Flyway: "siFlyway",
+  SQLite: "siSqlite",
+  "GitHub Actions": "siGithubactions",
 };
 
 type SimpleIcon = { path: string; title: string; hex: string };
