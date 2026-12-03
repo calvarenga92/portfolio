@@ -24,7 +24,7 @@ const lineTone: Record<string, string> = {
 
 export function Hero() {
   return (
-    <div className="relative overflow-hidden pt-44 pb-16 sm:pt-48 sm:pb-24">
+    <div className="relative overflow-hidden pt-48 pb-16 sm:pt-52 sm:pb-24 lg:pt-48">
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10">
           <div>
@@ -144,7 +144,7 @@ function HeroStage() {
     >
       <div aria-hidden="true" className="stage-glow" />
 
-      <figure className="stage-screen absolute right-[-6%] top-[4%] w-[78%] overflow-hidden rounded-xl border border-rule-strong bg-surface">
+      <figure className="stage-screen absolute right-0 top-[4%] w-[50%] overflow-hidden rounded-xl border border-rule-strong bg-surface">
         <div className="flex items-center gap-1.5 border-b border-rule-strong bg-surface-high px-3 py-2">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -160,12 +160,12 @@ function HeroStage() {
           height={screen.height}
           priority
           className="h-auto w-full"
-          sizes="(min-width: 1024px) 28rem, 78vw"
+          sizes="(min-width: 1024px) 20rem, 1px"
         />
       </figure>
 
       {portrait.enabled && (
-        <div className="stage-portrait absolute left-[8%] top-[14%] z-10 w-[58%]">
+        <div className="stage-portrait absolute left-0 top-0 z-10 w-[46%]">
           <div className="portrait-fx">
             <Image
               src={portrait.src}
@@ -180,7 +180,7 @@ function HeroStage() {
         </div>
       )}
 
-      <div className="stage-code absolute bottom-[0%] right-[-2%] z-20 w-[60%] rounded-xl border border-rule-strong bg-base/85 p-4 shadow-2xl backdrop-blur-md">
+      <div className="stage-code absolute bottom-0 right-0 z-20 w-[82%] rounded-xl border border-rule-strong bg-base/85 p-4 shadow-2xl backdrop-blur-md">
         <p className="flex items-center gap-2 font-mono text-[0.7rem] text-ink-faint">
           <BrandIcon label="Java" size={13} />
           {request.title}
@@ -195,7 +195,7 @@ function HeroStage() {
         </pre>
       </div>
 
-      <p className="stage-chip absolute z-20 hidden sm:block left-[-2%] top-[6%] rounded-full border border-live/40 bg-base/85 px-3 py-1.5 font-mono text-[0.68rem] text-live shadow-xl backdrop-blur-md">
+      <p className="stage-chip absolute z-20 right-0 top-[54%] rounded-full border border-live/40 bg-base/85 px-3 py-1.5 font-mono text-[0.68rem] text-live shadow-xl backdrop-blur-md">
         {chip}
       </p>
     </div>

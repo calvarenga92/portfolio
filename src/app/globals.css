@@ -388,7 +388,7 @@
 }
 
 .stage-screen {
-  transform: rotateY(-14deg) rotateX(7deg) rotateZ(1deg);
+  transform: rotateY(-10deg) rotateX(4deg);
   transform-origin: 60% 50%;
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.06) inset,
@@ -398,7 +398,7 @@
 }
 
 .stage-code {
-  transform: translateZ(80px) rotateY(-6deg);
+  transform: rotateY(-4deg);
   animation: bob 7s ease-in-out -2s infinite;
 }
 
@@ -439,5 +439,41 @@
   .stage-chip,
   .marquee-track {
     animation: none;
+  }
+}
+
+/* Abaixo de lg a cena vira coluna: nada se sobrepõe no celular/tablet. */
+@media (max-width: 1023px) {
+  .stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 26rem;
+    translate: none;
+  }
+
+  .stage > * {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .stage-glow {
+    position: absolute;
+  }
+
+  .stage-screen {
+    display: none;
+  }
+
+  .stage-portrait {
+    width: 72%;
+  }
+
+  .stage-chip {
+    display: none;
   }
 }

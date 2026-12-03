@@ -36,7 +36,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Seções do site" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Seções do site" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -48,19 +48,19 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <p className="flex items-center gap-2.5 text-base text-ink-soft">
+        <p className="hidden items-center gap-2.5 text-base text-ink-soft sm:flex">
           <span
             aria-hidden="true"
             className="beacon inline-block size-2 shrink-0 rounded-full bg-live"
           />
-          <span className="hidden sm:inline">Disponível para projetos</span>
-          <span className="sm:hidden">Disponível</span>
+          <span className="hidden xl:inline">Disponível para projetos</span>
+          <span className="hidden sm:inline xl:hidden">Disponível</span>
         </p>
       </Container>
 
       <nav
         aria-label="Seções do site"
-        className="border-t border-rule md:hidden"
+        className="border-t border-rule lg:hidden"
       >
         <ul className="flex gap-6 overflow-x-auto px-6 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {nav.map((item) => (

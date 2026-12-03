@@ -545,7 +545,7 @@ export const projects: Project[] = [
     links: projectLinks.editIa,
     summary:
       "Esteira que transcreve o vídeo bruto e devolve a linha do tempo já cortada. Caiu de 93 para 6 pontos de revisão e roda todo dia.",
-    cover: { src: "/projetos/capa-edit-ia.webp", alt: "Terminal com o resultado da esteira: pontos de revisão caindo de 93 para 6 e a timeline pronta para o editor", width: 1600, height: 1000 },
+    cover: { src: "/projetos/capa-edit-ia.webp", alt: "Claquete da esteira edit-IA ao lado de uma timeline já cortada: pontos de revisão caindo de 93 para 6", width: 1600, height: 1000 },
 
     caseStudy: [
       {
