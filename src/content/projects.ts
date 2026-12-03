@@ -442,7 +442,7 @@ export const projects: Project[] = [
     name: "Rastreador de pedidos de delivery",
     codename: "Rango",
     tagline:
-      "Nasceu como desafio técnico e virou projeto próprio: uma API em Java com Spring Boot e duas interfaces no ar, uma em React e outra em Angular, consumindo exatamente o mesmo contrato. Quem decide qual transição de status é válida é o servidor, então trocar o front não exigiu mudar uma linha da API. A mesma API roda em Oracle 23ai, com migração versionada e testes de integração no banco de verdade a cada push.",
+      "Nasceu como desafio técnico e virou projeto próprio: uma API em Java com Spring Boot e duas interfaces no ar, uma em React e outra em Angular, consumindo exatamente o mesmo contrato. Quem decide qual transição de status é válida é o servidor, então trocar o front não exigiu mudar nenhuma regra da API. A mesma API também roda em Oracle 23ai, com migração versionada e testes de integração no banco de verdade a cada push.",
     year: "2026",
     status: { label: "Entregue", tone: "entregue" },
     role: "Design, front-end e API",
@@ -497,7 +497,7 @@ export const projects: Project[] = [
         kind: "prose",
         title: "Uma API, duas interfaces",
         body: [
-          "Depois da versão em React, refiz a interface em Angular 19 sobre a mesma API, sem tocar no servidor. Foi o teste do desenho: se a regra estivesse espalhada no front, a segunda interface teria de reimplementá-la. Como as transições e as mensagens vêm do contrato, a segunda interface só precisou desenhar.",
+          "Depois da versão em React, refiz a interface em Angular 19 sobre a mesma API, sem mudar nenhuma regra do servidor (só liberar a nova origem no CORS). Foi o teste do desenho: se a regra estivesse espalhada no front, a segunda interface teria de reimplementá-la. Como as transições e as mensagens vêm do contrato, a segunda interface só precisou desenhar.",
           "No Angular: componentes standalone e estado com signals; um interceptor funcional que põe o token, traduz o erro pelo código e devolve ao login quando a sessão cai; guards nas rotas, carregadas sob demanda; o novo pedido em formulário reativo com FormArray para os itens; e a atualização do quadro a cada 15 segundos com RxJS, usando exhaustMap para nunca empilhar duas chamadas.",
         ],
       },
