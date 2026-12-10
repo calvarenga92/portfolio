@@ -35,6 +35,7 @@ const brandKeyByLabel: Record<string, string> = {
   RxJS: "siReactivex",
   Flyway: "siFlyway",
   SQLite: "siSqlite",
+  Redis: "siRedis",
   "GitHub Actions": "siGithubactions",
 };
 
