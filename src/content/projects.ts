@@ -519,6 +519,7 @@ export const projects: Project[] = [
           "Pedido que não duplica. O app manda uma chave de idempotência e um reenvio, por rede que caiu ou clique duplo, devolve o mesmo pedido em vez de criar outro. A chave nasce marcada como em andamento por 30 segundos, para não travar o cliente se o servidor cair no meio, e só depois guarda o pedido por 24 horas. Mesma chave com outro conteúdo é erro do cliente e responde 422. Sem Redis, o pedido é criado sem essa proteção, por decisão: perder a venda é pior que um raro duplicado.",
           "Reserva com prazo, como assento bloqueado. Uma pessoa segura o pedido por dois minutos e a reserva some sozinha pela validade, sem rotina de limpeza. Reservar, conferir e liberar rodam em Lua para duas pessoas não verem o pedido livre ao mesmo tempo. Aqui o Redis fora não é ignorado: a API responde indisponível, porque dizer reservado sem estar seria pior que recusar.",
           "Os testes sobem um Redis de verdade em contêiner na esteira, que falha se algum deles for pulado, e outro teste aponta para um Redis que não existe e prova que a API continua funcionando.",
+          "Dá para ver tudo isso acontecer: a página Redis ao vivo, no próprio Rango, tem um botão para cada uso, chamando a API em produção. Ela mostra a leitura vindo do cache ou do banco, o limite descendo a cada requisição, o reenvio devolvendo o mesmo pedido e a reserva com o prazo contando, lido do Redis.",
         ],
       },
       {

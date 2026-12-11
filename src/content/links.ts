@@ -76,6 +76,8 @@ export const projectLinks = {
     prod("https://rango-rastreador.vercel.app", "React no ar"),
     // Mesma API, segunda interface em Angular (frontend-angular/ do mesmo repositório).
     prod("https://rango-angular.vercel.app", "Angular no ar"),
+    // Página que demonstra os quatro usos do Redis chamando a API de verdade (entra como visitante).
+    prod("https://rango-rastreador.vercel.app/#redis", "Redis ao vivo"),
     code(github("calvarenga92/rango")),
     design(figma("evolucao", "2-3253")),
     flow("26-402"),
