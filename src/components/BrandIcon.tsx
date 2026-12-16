@@ -36,6 +36,7 @@ const brandKeyByLabel: Record<string, string> = {
   Flyway: "siFlyway",
   SQLite: "siSqlite",
   Redis: "siRedis",
+  RabbitMQ: "siRabbitmq",
   "GitHub Actions": "siGithubactions",
 };
 

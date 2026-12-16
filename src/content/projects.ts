@@ -442,14 +442,14 @@ export const projects: Project[] = [
     name: "Rastreador de pedidos de delivery",
     codename: "Rango",
     tagline:
-      "Nasceu como desafio técnico e virou projeto próprio: uma API em Java com Spring Boot e duas interfaces no ar, uma em React e outra em Angular, consumindo exatamente o mesmo contrato. Quem decide qual transição de status é válida é o servidor, então trocar o front não exigiu mudar nenhuma regra da API. A mesma API também roda em Oracle 23ai, com migração versionada e testes de integração no banco de verdade a cada push, e usa Redis para quatro problemas reais de produção: cache do rastreamento, limite de requisições, pedido que não duplica no reenvio e reserva com prazo.",
+      "Nasceu como desafio técnico e virou projeto próprio: uma API em Java com Spring Boot e duas interfaces no ar, uma em React e outra em Angular, consumindo exatamente o mesmo contrato. Quem decide qual transição de status é válida é o servidor, então trocar o front não exigiu mudar nenhuma regra da API. A mesma API também roda em Oracle 23ai, com migração versionada e testes de integração no banco de verdade a cada push, e usa Redis para quatro problemas reais de produção: cache do rastreamento, limite de requisições, pedido que não duplica no reenvio e reserva com prazo. Um teste de carga mostrou onde ela quebrava, e o conserto já está no ar.",
     year: "2026",
     status: { label: "Entregue", tone: "entregue" },
     role: "Design, front-end e API",
-    stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "Redis", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
+    stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "Redis", "RabbitMQ", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
     metrics: [
       { label: "Interfaces no ar, React e Angular, sobre a mesma API", value: "2", numeric: true },
-      { label: "Testes na API, com Oracle 23ai e Redis de verdade a cada push", value: "52", numeric: true },
+      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "85", numeric: true },
       { label: "Testes na interface em Angular", value: "18", numeric: true },
     ],
     links: projectLinks.foody,
@@ -523,6 +523,24 @@ export const projects: Project[] = [
         ],
       },
       {
+        kind: "prose",
+        title: "Aviso que não se perde",
+        body: [
+          "Criar um pedido ou mudar o status gera um aviso para o cliente, e quem cria esse aviso é um consumidor da fila, fora da requisição. O risco está entre gravar o pedido e publicar a mensagem: se o servidor cai no meio, um dos dois some. Por isso o evento é gravado no banco na mesma transação do pedido, o padrão outbox, e só sai de lá depois que o RabbitMQ confirma o recebimento.",
+          "A mesma mensagem pode chegar duas vezes, então uma chave única no banco garante um aviso só. Depois de três tentativas sem sucesso, a mensagem vai para uma fila de falhas, sem travar as outras. Um teste sobe um RabbitMQ de verdade na esteira e o derruba no meio do caminho: o pedido segue normal e o aviso sai quando ele volta.",
+          "Na versão pública a fila está desligada, e a API funciona igual sem ela, só não gera os avisos.",
+        ],
+      },
+      {
+        kind: "prose",
+        title: "O que o teste de carga achou",
+        body: [
+          "Rodei a API sob carga no meu computador, com até 100 usuários ao mesmo tempo. O pico foi de 830 requisições por segundo com 25 usuários, e 95% das respostas saíram em até 87 ms. Dali em diante só o tempo sobe: com 100 usuários, 279 ms, ainda sem erro do servidor. São números da minha máquina, não do plano gratuito onde a API está publicada.",
+          "Antes disso, a carga mostrou um defeito que nenhum teste pegava: duas mudanças de status no mesmo instante devolviam erro 500, porque o banco estava ocupado. Agora quem perde a disputa tenta de novo, lê o pedido já atualizado e a regra de status decide. Se nem assim der, a resposta é 503, com o tempo para tentar outra vez. O teste que reproduz a disputa falhava 10 vezes em 10 e passou a acertar as 10.",
+          "A API também expõe métricas no formato do Prometheus, fechadas por token, e a cada minuto confere os últimos cinco: mais de 1% de erro do servidor, mais de 5% das chamadas acima de 500 ms ou aviso parado na fila geram um alerta no log, um ao começar e outro ao normalizar. O limite é conhecido: se a API cair inteira, ela não avisa de si mesma. Isso pede um monitor de fora.",
+        ],
+      },
+      {
         kind: "ledger",
         title: "Resumo",
         lines: [
@@ -530,10 +548,12 @@ export const projects: Project[] = [
           { label: "Interfaces", value: "React 19 com Vite · Angular 19 com RxJS" },
           { label: "Banco", value: "Oracle 23ai com Flyway · SQLite no ar" },
           { label: "Redis", value: "Cache, limite de requisições, idempotência e reserva com prazo" },
+          { label: "Fila", value: "RabbitMQ com outbox, desligada no ar" },
+          { label: "Métricas", value: "Formato do Prometheus, com alerta de erro e lentidão" },
           { label: "Autenticação", value: "JWT, senha com BCrypt" },
-          { label: "Testes na API", value: "52", numeric: true },
+          { label: "Testes na API", value: "85", numeric: true },
           { label: "Testes no Angular", value: "18", numeric: true },
-          { label: "Esteira", value: "GitHub Actions, com Oracle e Redis em Testcontainers" },
+          { label: "Esteira", value: "GitHub Actions, com Oracle, Redis e RabbitMQ em Testcontainers" },
           { label: "Deploy", value: "Vercel e Render" },
         ],
       },
