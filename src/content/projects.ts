@@ -449,8 +449,8 @@ export const projects: Project[] = [
     stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "Redis", "RabbitMQ", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
     metrics: [
       { label: "Interfaces no ar, React e Angular, sobre a mesma API", value: "2", numeric: true },
-      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "85", numeric: true },
-      { label: "Testes na interface em Angular", value: "18", numeric: true },
+      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "99", numeric: true },
+      { label: "Testes na interface em Angular", value: "21", numeric: true },
     ],
     links: projectLinks.foody,
     summary:
@@ -506,7 +506,7 @@ export const projects: Project[] = [
         title: "Oracle de verdade, não de nome",
         body: [
           "A API tem um perfil oracle com o esquema criado por migração versionada no Flyway, em vez de deixar o Hibernate gerar as tabelas. Os testes de integração sobem um Oracle 23ai Free em contêiner com Testcontainers e rodam no GitHub Actions a cada push. A esteira falha se algum desses testes for pulado, então o verde quer dizer que eles rodaram no Oracle.",
-          "A consulta do quadro traz os pedidos com seus itens numa query só, e um teste conta as queries para garantir que o N+1 não volte. A versão pública no ar usa SQLite, pelo plano gratuito; trocar para Oracle é só o perfil.",
+          "A lista traz os pedidos com seus itens em no máximo três consultas, seja qual for a quantidade, e um teste conta cada uma para garantir que o N+1 não volte. A versão pública no ar usa SQLite, pelo plano gratuito; trocar para Oracle é só o perfil.",
         ],
       },
       {
@@ -541,6 +541,15 @@ export const projects: Project[] = [
         ],
       },
       {
+        kind: "prose",
+        title: "Duas pessoas no mesmo pedido",
+        body: [
+          "Duas pessoas abrem o mesmo pedido. Uma inicia o preparo, a outra ainda vê a tela antiga e clica em cancelar. Antes, o cancelamento passava por cima, porque cancelar um pedido em preparo é permitido. Agora cada pedido tem uma versão, e a tela manda junto a versão que estava mostrando. Se ela ficou velha, a API recusa, não grava nada, e o quadro recarrega com um aviso. Funciona nas duas interfaces.",
+          "A lista passou a vir em páginas, e aqui havia uma armadilha: paginar direto a consulta que já traz os itens faz o Hibernate carregar tudo e cortar na memória. São duas consultas, uma para os ids da página e outra para os pedidos com seus itens, mais a contagem do total. No quadro, os pedidos em andamento continuam vindo todos, porque um pedido antigo não pode sumir da cozinha, e os finalizados vêm de 20 em 20.",
+          "O contrato da API é gerado do próprio código, com os erros que cada rota pode devolver, e abre numa tela pública onde dá para testar as rotas: foody-rastreador-api.onrender.com/swagger-ui.html.",
+        ],
+      },
+      {
         kind: "ledger",
         title: "Resumo",
         lines: [
@@ -550,9 +559,10 @@ export const projects: Project[] = [
           { label: "Redis", value: "Cache, limite de requisições, idempotência e reserva com prazo" },
           { label: "Fila", value: "RabbitMQ com outbox, desligada no ar" },
           { label: "Métricas", value: "Formato do Prometheus, com alerta de erro e lentidão" },
+          { label: "Contrato", value: "OpenAPI gerado do código, com tela para testar" },
           { label: "Autenticação", value: "JWT, senha com BCrypt" },
-          { label: "Testes na API", value: "85", numeric: true },
-          { label: "Testes no Angular", value: "18", numeric: true },
+          { label: "Testes na API", value: "99", numeric: true },
+          { label: "Testes no Angular", value: "21", numeric: true },
           { label: "Esteira", value: "GitHub Actions, com Oracle, Redis e RabbitMQ em Testcontainers" },
           { label: "Deploy", value: "Vercel e Render" },
         ],
