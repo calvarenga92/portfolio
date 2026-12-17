@@ -449,8 +449,8 @@ export const projects: Project[] = [
     stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "Redis", "RabbitMQ", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
     metrics: [
       { label: "Interfaces no ar, React e Angular, sobre a mesma API", value: "2", numeric: true },
-      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "99", numeric: true },
-      { label: "Testes na interface em Angular", value: "21", numeric: true },
+      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "106", numeric: true },
+      { label: "Testes na interface em Angular", value: "22", numeric: true },
     ],
     links: projectLinks.foody,
     summary:
@@ -538,6 +538,7 @@ export const projects: Project[] = [
           "Rodei a API sob carga no meu computador, com até 100 usuários ao mesmo tempo. O pico foi de 830 requisições por segundo com 25 usuários, e 95% das respostas saíram em até 87 ms. Dali em diante só o tempo sobe: com 100 usuários, 279 ms, ainda sem erro do servidor. São números da minha máquina, não do plano gratuito onde a API está publicada.",
           "Antes disso, a carga mostrou um defeito que nenhum teste pegava: duas mudanças de status no mesmo instante devolviam erro 500, porque o banco estava ocupado. Agora quem perde a disputa tenta de novo, lê o pedido já atualizado e a regra de status decide. Se nem assim der, a resposta é 503, com o tempo para tentar outra vez. O teste que reproduz a disputa falhava 10 vezes em 10 e passou a acertar as 10.",
           "A API também expõe métricas no formato do Prometheus, fechadas por token, e a cada minuto confere os últimos cinco: mais de 1% de erro do servidor, mais de 5% das chamadas acima de 500 ms ou aviso parado na fila geram um alerta no log, um ao começar e outro ao normalizar. O limite é conhecido: se a API cair inteira, ela não avisa de si mesma. Isso pede um monitor de fora.",
+          "Cada requisição também ganha um código, que sai em todas as linhas de log dela e volta na resposta. Ele segue junto com o evento da fila, então dá para ligar o aviso ao pedido que o gerou. Quando acontece um erro interno, a tela mostra esse código, e com ele eu acho no log o que houve.",
         ],
       },
       {
@@ -559,10 +560,11 @@ export const projects: Project[] = [
           { label: "Redis", value: "Cache, limite de requisições, idempotência e reserva com prazo" },
           { label: "Fila", value: "RabbitMQ com outbox, desligada no ar" },
           { label: "Métricas", value: "Formato do Prometheus, com alerta de erro e lentidão" },
+          { label: "Logs", value: "Código de rastreio por requisição, da tela ao consumidor da fila" },
           { label: "Contrato", value: "OpenAPI gerado do código, com tela para testar" },
           { label: "Autenticação", value: "JWT, senha com BCrypt" },
-          { label: "Testes na API", value: "99", numeric: true },
-          { label: "Testes no Angular", value: "21", numeric: true },
+          { label: "Testes na API", value: "106", numeric: true },
+          { label: "Testes no Angular", value: "22", numeric: true },
           { label: "Esteira", value: "GitHub Actions, com Oracle, Redis e RabbitMQ em Testcontainers" },
           { label: "Deploy", value: "Vercel e Render" },
         ],
