@@ -449,8 +449,8 @@ export const projects: Project[] = [
     stack: ["Java", "Spring", "JPA", "Oracle", "Flyway", "Redis", "RabbitMQ", "SQLite", "JWT", "React", "Angular", "RxJS", "TypeScript", "Docker", "GitHub Actions"],
     metrics: [
       { label: "Interfaces no ar, React e Angular, sobre a mesma API", value: "2", numeric: true },
-      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "106", numeric: true },
-      { label: "Testes na interface em Angular", value: "22", numeric: true },
+      { label: "Testes na API, com Oracle 23ai, Redis e RabbitMQ de verdade a cada push", value: "116", numeric: true },
+      { label: "Testes na interface em Angular", value: "26", numeric: true },
     ],
     links: projectLinks.foody,
     summary:
@@ -551,20 +551,28 @@ export const projects: Project[] = [
         ],
       },
       {
+        kind: "prose",
+        title: "Sessão que se renova e pode ser encerrada",
+        body: [
+          "Um JWT não pode ser cancelado: quem copiar um usa até ele vencer. Por isso o token de acesso vale 15 minutos, e quem mantém a pessoa logada é o refresh token, que vale até 7 dias e fica registrado no banco. Cada um só serve uma vez. Se um token já trocado reaparece, alguém o copiou, e a sessão inteira cai. Há 10 segundos de tolerância para duas abas renovando juntas.",
+          "O SQLite também passou a nascer de migração versionada, como o Oracle. Só que o banco já existia, criado pelo Hibernate e sem histórico, e a primeira migração falharia nele. A API descobre em que ponto o banco parou, registra esse ponto e aplica só o que falta, sem perder dado.",
+        ],
+      },
+      {
         kind: "ledger",
         title: "Resumo",
         lines: [
           { label: "API", value: "Java 21 e Spring Boot 3, em Docker" },
           { label: "Interfaces", value: "React 19 com Vite · Angular 19 com RxJS" },
-          { label: "Banco", value: "Oracle 23ai com Flyway · SQLite no ar" },
+          { label: "Banco", value: "Oracle 23ai e SQLite, os dois com Flyway" },
           { label: "Redis", value: "Cache, limite de requisições, idempotência e reserva com prazo" },
           { label: "Fila", value: "RabbitMQ com outbox, desligada no ar" },
           { label: "Métricas", value: "Formato do Prometheus, com alerta de erro e lentidão" },
           { label: "Logs", value: "Código de rastreio por requisição, da tela ao consumidor da fila" },
           { label: "Contrato", value: "OpenAPI gerado do código, com tela para testar" },
-          { label: "Autenticação", value: "JWT, senha com BCrypt" },
-          { label: "Testes na API", value: "106", numeric: true },
-          { label: "Testes no Angular", value: "22", numeric: true },
+          { label: "Autenticação", value: "JWT de 15 minutos com refresh token, senha com BCrypt" },
+          { label: "Testes na API", value: "116", numeric: true },
+          { label: "Testes no Angular", value: "26", numeric: true },
           { label: "Esteira", value: "GitHub Actions, com Oracle, Redis e RabbitMQ em Testcontainers" },
           { label: "Deploy", value: "Vercel e Render" },
         ],
